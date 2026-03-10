@@ -1,0 +1,63 @@
+1. RedHat
+
+Examples: RHEL, CentOS, Fedora, Amazon Linux
+
+Package manager: yum / dnf
+
+Ansible module: yum
+
+2. Debian
+
+Examples: Debian, Ubuntu, Linux Mint
+
+Package manager: apt
+
+Ansible module: apt
+
+3. Suse
+
+Examples: openSUSE, SUSE Linux Enterprise Server (SLES)
+
+Package manager: zypper
+
+Ansible module: zypper
+
+4. Archlinux
+
+Examples: Arch Linux, Manjaro
+
+Package manager: pacman
+
+Ansible module: pacman
+
+5. Gentoo
+
+Examples: Gentoo Linux
+
+Package manager: emerge
+
+Ansible module: portage
+
+6. Alpine
+
+Examples: Alpine Linux
+
+Package manager: apk
+
+Ansible module: apk
+
+7. Solaris / OpenIndiana
+
+OS Family: Solaris
+
+Package manager: pkg (or pkgadd in older Solaris)
+
+Ansible module: pkgutil / pkg5 depending on version
+
+8. AIX
+
+OS Family: AIX
+
+Package manager: installp / yum (depending on setup)
+
+Ansible module: aix_package
