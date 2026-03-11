@@ -1,0 +1,10 @@
+---
+- hosts: localhost
+  user: harish
+  become: no
+  connection: ssh
+
+  tasks:
+    - name: display os family
+      debug:
+        msg: "My Slave server is nothing on {{ ansible_os_family }}"

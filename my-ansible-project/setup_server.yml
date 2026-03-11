@@ -1,0 +1,25 @@
+---
+- hosts: all
+  become: yes
+
+  tasks:
+
+  - name: install git
+    yum:
+      name: git
+      state: present
+
+  - name: install nodejs
+    yum:
+      name: nodejs
+      state: present
+
+  - name: install nginx
+    yum:
+      name: nginx
+      state: present
+
+  - name: install pm2
+    npm:
+      name: pm2
+      global: yes

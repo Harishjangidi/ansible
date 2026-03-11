@@ -1,0 +1,11 @@
+---
+- name: update apt in uatserver
+  hosts: web
+  user: uatuser
+  become: yes
+
+  tasks:
+
+    - name: update apt
+      apt:
+        update_cache: yes

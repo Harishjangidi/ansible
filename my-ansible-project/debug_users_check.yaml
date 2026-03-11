@@ -1,0 +1,14 @@
+---
+- hosts: localhost
+  user: harish
+  become: no
+  connection: ssh
+
+  tasks:
+    - name: print list of users
+      command: cat /etc/passwd
+      register: abc
+
+    - name: display users
+      debug:
+        msg: "the list of users are {{ abc.stdout_lines }}"

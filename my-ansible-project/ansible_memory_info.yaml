@@ -1,0 +1,10 @@
+---
+- hosts: localhost
+  user: harish
+  become: no
+  connection: ssh
+
+  tasks:
+    - name: display memory
+      debug:
+        msg: "My slave server memory is {{ ansible_memory_mb.real }}"

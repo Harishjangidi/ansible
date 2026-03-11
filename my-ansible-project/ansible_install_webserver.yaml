@@ -1,0 +1,18 @@
+---
+- hosts: web
+  user: uatuser
+  become: yes
+  connection: ssh
+
+  tasks:
+
+    - name: Install Nginx Web Server
+      apt:
+        name: nginx
+        state: present
+
+    - name: Start and Enable Nginx Service
+      service:
+        name: nginx
+        state: started
+        enabled: yes

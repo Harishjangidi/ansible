@@ -1,0 +1,49 @@
+---
+- name: Install common tools on Ubuntu
+  hosts: all
+  become: yes
+  tasks:
+
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Install required packages
+      apt:
+        name:
+          - git
+          - npm
+          - nginx
+          - curl
+          - software-properties-common
+        state: present
+
+    - name: Install Visual Studio Code
+      shell: |
+        curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > /usr/share/keyrings/ms_vscode.gpg
+        echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ms_vscode.gpg] https://packages.microsoft.com/repos/code stable main" > /etc/apt/sources.list.d/vscode.list
+        apt update
+        apt install -y code
+      args:
+        executable: /bin/bash
+
+    - name: Install Google Chrome
+      shell: |
+        wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -O /tmp/chrome.deb
+        apt install -y /tmp/chrome.deb
+      args:
+        executable: /bin/bash
+
+    - name: Install Slack
+      shell: |
+        wget https://downloads.slack-edge.com/linux_releases/slack-desktop-4.38.0-amd64.deb -O /tmp/slack.deb
+        apt install -y /tmp/slack.deb
+      args:
+        executable: /bin/bash
+
+    - name: Ensure Nginx is started and enabled
+      systemd:
+        name: nginx
+        state: started
+        enabled: yes
